@@ -1,442 +1,330 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Treinamento EPI - Eletricista em Altura</title>
-    <style>
-        :root {
-            --bg-primary: #12181b;
-            --bg-secondary: #2a2e33;
-            --accent: #2080f5;
-            --text: #ffffff;
-            --success: #28a745;
-            --danger: #dc3545;
-            --warning: #ffc107;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Equipando o eletricista para trabalho em altura</title>
+<meta name="claude:search" content="Cenário interativo de treinamento em segurança do trabalho: o aluno escolhe os EPIs corretos e os posiciona no corpo de um eletricista que vai trabalhar em altura, com feedback explicativo baseado nas NRs 10 e 35. Projeto de design instrucional, semelhante a um simulador de e-learning corporativo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e9edf1;--surface:#fff;--soft:#f3f5f7;--ink:#13202c;--muted:#52616e;--line:#cdd6dd;
+  --accent:#f2b705;--on-accent:#13202c;--ok:#1b7f4b;--ok-bg:#e3f4ea;--bad:#b3261e;--bad-bg:#fbe9e7;--focus:#1457d6;
+  --head:'Barlow Condensed','Arial Narrow',sans-serif;--body:'Barlow','Segoe UI',Arial,sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0d141a;--surface:#16212a;--soft:#1d2a35;--ink:#e8eef3;--muted:#9baab7;--line:#2c3a46;
+  --ok:#5bd196;--ok-bg:#12301f;--bad:#ff9189;--bad-bg:#3a1a18;--focus:#7ab0ff}}
+:root[data-theme="dark"]{--bg:#0d141a;--surface:#16212a;--soft:#1d2a35;--ink:#e8eef3;--muted:#9baab7;--line:#2c3a46;
+  --ok:#5bd196;--ok-bg:#12301f;--bad:#ff9189;--bad-bg:#3a1a18;--focus:#7ab0ff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.55 var(--body)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.stripe{height:12px;background:repeating-linear-gradient(-45deg,var(--accent) 0 14px,var(--ink) 14px 28px)}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 20px 56px}
+header h1{font:700 clamp(2rem,5vw,3.25rem)/1 var(--head);margin:0 0 10px;letter-spacing:.01em}
+header p{margin:0;color:var(--muted);max-width:60ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px}
+.btn{background:var(--accent);color:var(--on-accent);border:0;border-radius:6px;padding:12px 22px;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;border:1.5px solid var(--ink);color:var(--ink)}
+.btn:hover{filter:brightness(.95)}
+[hidden]{display:none!important}
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-primary);
-            color: var(--text);
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            box-sizing: border-box;
-            user-select: none;
-        }
+/* Briefing */
+.intro{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;margin-top:28px}
+.intro h2,.result h2{font:700 1.6rem/1.1 var(--head);margin:0 0 10px}
+.intro h3{font:600 1.05rem var(--head);margin:18px 0 6px;letter-spacing:.02em}
+.intro ul,.intro ol{margin:0;padding-left:1.2em}
+.intro li{margin:4px 0}
+.specs{margin:0;display:grid;gap:12px}
+.specs dt{font-weight:600;font-size:.85rem;color:var(--muted)}
+.specs dd{margin:0}
 
-        .container {
-            width: 100%;
-            max-width: 1000px;
-            background-color: #1e2429;
-            border-radius: 12px;
-            padding: 20px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
-        }
+/* Jogo */
+.hud{display:flex;flex-wrap:wrap;gap:24px;align-items:center;margin:28px 0 16px}
+.hud b{font-weight:600}
+.pips{display:inline-flex;gap:6px;vertical-align:middle;margin-left:8px}
+.pip{width:14px;height:14px;border-radius:50%;background:var(--ink)}
+.pip.lost{background:transparent;border:2px solid var(--muted)}
+.bar{flex:1;min-width:160px;height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+.stage{display:grid;grid-template-columns:280px 1fr;gap:20px;align-items:start}
+.avatar{position:relative;aspect-ratio:200/380;width:100%;max-width:260px;margin:0 auto;background:var(--soft);border-radius:8px}
+.avatar svg{width:100%;height:100%;display:block}
+.zone{position:absolute;background:transparent;border:0;border-radius:6px;cursor:pointer;padding:0}
+.zone::after{content:attr(data-label);position:absolute;left:50%;top:-26px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:.78rem;padding:2px 8px;border-radius:4px;white-space:nowrap;opacity:0;pointer-events:none}
+.zone:hover::after,.zone:focus-visible::after{opacity:1}
+.zone:hover{background:rgba(242,183,5,.28)}
+.avatar.armed .zone{outline:2px dashed var(--accent);outline-offset:-2px}
+.zone.head{top:2%;left:30%;width:40%;height:12%}.zone.eyes{top:15%;left:30%;width:40%;height:8%}
+.zone.ears{top:15%;left:12%;width:76%;height:8%;z-index:0}.zone.eyes{z-index:1}
+.zone.trunk{top:25%;left:22%;width:56%;height:30%}.zone.hands{top:48%;left:5%;width:90%;height:11%}
+.zone.anchorage{top:60%;left:28%;width:44%;height:16%}.zone.feet{top:82%;left:20%;width:60%;height:15%}
+.zone.hands{z-index:2}.zone.anchorage{z-index:3}
+.zone.done{pointer-events:none}
+.side h2{font:600 1.15rem var(--head);margin:0 0 4px;letter-spacing:.02em}
+.side .hint{margin:0 0 12px;color:var(--muted);font-size:.92rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+.epi{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:104px;padding:10px 8px;background:var(--surface);border:1.5px solid var(--line);border-radius:8px;cursor:pointer;text-align:center;font-size:.85rem;line-height:1.25}
+.epi svg{width:34px;height:34px}
+.epi[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 3px var(--accent)}
+.epi:disabled{opacity:.35;cursor:not-allowed;filter:grayscale(1)}
+.feedback{margin-top:16px;border-radius:8px;padding:14px 16px;border-left:6px solid var(--line);background:var(--soft);min-height:76px}
+.feedback.ok{border-color:var(--ok);background:var(--ok-bg)}
+.feedback.bad{border-color:var(--bad);background:var(--bad-bg)}
+.feedback strong{display:block;font:700 1.15rem var(--head);letter-spacing:.02em}
+.feedback p{margin:4px 0 0}
+.tag{display:inline-block;margin-top:8px;font-size:.8rem;font-weight:600;border:1px solid currentColor;border-radius:4px;padding:1px 8px}
 
-        header {
-            text-align: center;
-            border-bottom: 2px solid var(--bg-secondary);
-            padding-bottom: 15px;
-            margin-bottom: 20px;
-        }
+/* Resultado */
+.result{margin-top:28px}
+.result .score{display:flex;flex-wrap:wrap;gap:28px;margin:14px 0 6px}
+.result .score div{font-size:.9rem;color:var(--muted)}
+.result .score b{display:block;font:700 2.2rem/1 var(--head);color:var(--ink)}
+.debrief{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.debrief li{padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--soft)}
+.debrief li span{display:block;font-size:.9rem;color:var(--muted)}
+.debrief h3{font:600 1.05rem var(--head);margin:22px 0 0;letter-spacing:.02em}
+.actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+footer{margin-top:28px;color:var(--muted);font-size:.85rem}
 
-        h1 { margin: 0 0 5px 0; font-size: 1.5em; color: var(--warning); }
-        p.subtitle { margin: 0; color: #a0aab0; font-size: 0.9em; }
 
-        .hud {
-            display: flex;
-            justify-content: space-around;
-            background-color: var(--bg-secondary);
-            padding: 10px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            font-weight: bold;
-        }
-
-        main {
-            display: flex;
-            gap: 20px;
-            align-items: flex-start;
-        }
-
-        .avatar-container {
-            flex: 1;
-            background-color: var(--bg-secondary);
-            border-radius: 8px;
-            padding: 15px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            position: relative;
-        }
-
-        .avatar-wrapper {
-            position: relative;
-            width: 220px;
-            height: 380px;
-            background: #191c1f;
-            border-radius: 8px;
-        }
-
-        #worker-avatar { width: 100%; height: 100%; }
-
-        /* Zonas de clique transparentes e sem pontilhados */
-        .drop-zone {
-            position: absolute;
-            border: none;
-            background: transparent;
-            cursor: pointer;
-            border-radius: 4px;
-            transition: background-color 0.2s ease;
-        }
-
-        .drop-zone:hover {
-            background-color: rgba(40, 167, 69, 0.25);
-        }
-
-        .drop-zone.head { top: 2%; left: 30%; width: 40%; height: 12%; }
-        .drop-zone.eyes { top: 15%; left: 30%; width: 40%; height: 8%; }
-        .drop-zone.ears { top: 15%; left: 15%; width: 70%; height: 8%; }
-        .drop-zone.trunk { top: 25%; left: 22%; width: 56%; height: 30%; }
-        .drop-zone.hands { top: 48%; left: 5%; width: 90%; height: 14%; }
-        .drop-zone.anchorage { top: 60%; left: 28%; width: 44%; height: 16%; }
-        .drop-zone.feet { top: 82%; left: 20%; width: 60%; height: 15%; }
-
-        .epis-container {
-            flex: 1.2;
-            background-color: var(--bg-secondary);
-            border-radius: 8px;
-            padding: 15px;
-        }
-
-        .epi-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-            gap: 10px;
-            max-height: 380px;
-            overflow-y: auto;
-            padding-right: 5px;
-        }
-
-        .epi-card {
-            background-color: #1e2429;
-            border: 2px solid transparent;
-            border-radius: 8px;
-            padding: 8px;
-            text-align: center;
-            cursor: pointer;
-            font-size: 0.8em;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            height: 90px;
-        }
-
-        .epi-card.selected {
-            border-color: var(--warning);
-            background-color: #323940;
-        }
-
-        .epi-card.disabled {
-            opacity: 0.3;
-            cursor: not-allowed;
-            filter: grayscale(1);
-        }
-
-        .epi-card svg { width: 32px; height: 32px; margin-bottom: 5px; }
-
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.85);
-            z-index: 100;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .modal-box {
-            background: var(--bg-secondary);
-            padding: 25px;
-            border-radius: 10px;
-            max-width: 400px;
-            width: 90%;
-            text-align: center;
-            border: 2px solid var(--accent);
-        }
-
-        .modal-box button {
-            background: var(--accent);
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-weight: bold;
-            margin-top: 15px;
-        }
-
-        @media (max-width: 700px) {
-            main { flex-direction: column; }
-            .avatar-wrapper { width: 180px; height: 320px; }
-        }
-    </style>
+.steps{display:flex;gap:8px;list-style:none;margin:22px 0 0;padding:0;flex-wrap:wrap}
+.steps li{font:600 .95rem var(--head);letter-spacing:.03em;padding:4px 14px;border:1.5px solid var(--line);border-radius:20px;color:var(--muted)}
+.steps li[aria-current="step"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.risks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:16px 0 0}
+.risk{display:flex;justify-content:space-between;gap:8px;padding:7px 10px;border:1.5px solid var(--line);border-radius:6px;font-size:.85rem;background:var(--surface)}
+.risk b{font-variant-numeric:tabular-nums}
+.risk.on{border-color:var(--ok);background:var(--ok-bg)}
+.side-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.btn.sm{padding:6px 14px;font-size:.9rem}
+.obj{margin:0 0 4px;padding-left:1.2em}.obj li{margin:6px 0}
+.note{margin-top:18px;padding:12px 14px;border-left:6px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0;font-size:.92rem}
+.zone.lanyard{top:60%;left:73%;width:25%;height:20%;z-index:4}
+.debrief .rk{display:inline-block;margin-top:4px;font-size:.8rem;font-weight:600;color:var(--muted)}
+@media (max-width:760px){.intro,.stage{grid-template-columns:1fr}.avatar{max-width:220px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
 <body>
+<div class="stripe" aria-hidden="true"></div>
+<div class="wrap">
+  <header>
+    <h1>Equipando o eletricista para trabalho em altura</h1>
+    <p>Cenário interativo de segurança do trabalho, com feedback imediato e base nas NRs 10 e 35.</p>
+    <ol class="steps" id="steps" aria-label="Etapas do módulo"><li>1 Briefing</li><li>2 Prática</li><li>3 Revisão</li></ol>
+  </header>
 
-    <div class="container">
-        <header>
-            <h1>Cenário: Eletricista em Altura</h1>
-            <p class="subtitle">Selecione o EPI e clique na região do corpo correspondente.</p>
-        </header>
-
-        <div class="hud">
-            <div>Vidas: <span id="lives-val" style="color:var(--danger)">3</span></div>
-            <div>EPIs Equipados: <span id="progress-val">0/7</span></div>
-        </div>
-
-        <main>
-            <div class="avatar-container">
-                <div class="avatar-wrapper">
-                    <svg id="worker-avatar" viewBox="0 0 200 380" xmlns="http://www.w3.org/2000/svg">
-                        <ellipse cx="100" cy="370" rx="55" ry="8" fill="rgba(0,0,0,0.3)"/>
-                        <path d="M72 220 L68 345 L88 345 L97 230 L103 230 L112 345 L132 345 L128 220 Z" fill="#2d3748"/>
-                        <rect x="91" y="88" width="18" height="25" fill="#fbd38d"/>
-                        <path d="M58 110 Q100 100 142 110 L146 220 L54 220 Z" fill="#3182ce"/>
-                        <path d="M58 110 L38 190 L50 195 L68 125 Z" fill="#2b6cb0"/>
-                        <circle cx="43" cy="200" r="9" fill="#fbd38d"/>
-                        <path d="M142 110 L162 190 L150 195 L132 125 Z" fill="#2b6cb0"/>
-                        <circle cx="157" cy="200" r="9" fill="#fbd38d"/>
-                        <ellipse cx="100" cy="68" rx="22" ry="26" fill="#fbd38d"/>
-                        <circle cx="90" cy="66" r="2.5" fill="#2d3748"/>
-                        <circle cx="110" cy="66" r="2.5" fill="#2d3748"/>
-
-                        <!-- Camadas dinâmicas dos EPIs -->
-                        <g id="layer-head"></g>
-                        <g id="layer-eyes"></g>
-                        <g id="layer-ears"></g>
-                        <g id="layer-trunk"></g>
-                        <g id="layer-hands"></g>
-                        <g id="layer-anchorage"></g>
-                        <g id="layer-feet"></g>
-                    </svg>
-
-                    <div class="drop-zone head" data-zone="head" title="Cabeça"></div>
-                    <div class="drop-zone eyes" data-zone="eyes" title="Olhos/Visão"></div>
-                    <div class="drop-zone ears" data-zone="ears" title="Ouvidos"></div>
-                    <div class="drop-zone trunk" data-zone="trunk" title="Tronco"></div>
-                    <div class="drop-zone hands" data-zone="hands" title="Mãos"></div>
-                    <div class="drop-zone anchorage" data-zone="anchorage" title="Ancoragem/Cinto"></div>
-                    <div class="drop-zone feet" data-zone="feet" title="Pés"></div>
-                </div>
-            </div>
-
-            <div class="epis-container">
-                <div class="epi-grid" id="epi-grid"></div>
-            </div>
-        </main>
+  <!-- Briefing -->
+  <section id="intro" class="intro" aria-labelledby="t-obj">
+    <div class="card">
+      <h2 id="t-obj">Objetivos de aprendizagem</h2>
+      <p>Ao final do cenário, você será capaz de:</p>
+      <ul class="obj">
+        <li><strong>Identificar</strong> os 8 EPIs do conjunto-base do eletricista em altura.</li>
+        <li><strong>Associar</strong> cada EPI ao risco que ele controla: choque, arco, queda, impacto, ruído e partículas.</li>
+        <li><strong>Diferenciar</strong> EPIs de outras funções que parecem adequados, mas criam risco neste cenário.</li>
+      </ul>
+      <h3>Situação</h3>
+      <p>Você é o técnico de segurança responsável pela liberação de uma equipe. Antes da subida ao poste, é preciso conferir o equipamento do eletricista. Entre os itens disponíveis há EPIs de outras funções, e usá-los aqui cria risco. Use o painel de riscos para acompanhar o que já está coberto.</p>
+      <h3>Como funciona</h3>
+      <ol>
+        <li>Escolha um EPI na lista.</li>
+        <li>Clique na parte do corpo onde ele deve ser usado.</li>
+        <li>Leia o feedback: ele explica o porquê de cada resposta.</li>
+        <li>Travou? Peça uma dica. Ela não custa tentativas, mas aparece no resultado.</li>
+      </ol>
+      <p class="note">Este módulo cobre o conjunto-base. Na prática, a APR (análise preliminar de risco) de cada tarefa pode exigir itens adicionais.</p>
+      <div class="actions"><button class="btn" id="start">Iniciar cenário</button></div>
     </div>
-
-    <div class="modal" id="modal">
-        <div class="modal-box">
-            <h2 id="modal-title">Aviso</h2>
-            <p id="modal-desc"></p>
-            <button onclick="closeModal()">Continuar</button>
-        </div>
+    <div class="card">
+      <h2>Ficha do módulo</h2>
+      <dl class="specs">
+        <div><dt>Público-alvo</dt><dd>Eletricistas e auxiliares em formação, técnicos de segurança</dd></div>
+        <div><dt>Duração estimada</dt><dd>5 minutos</dd></div>
+        <div><dt>Estratégia</dt><dd>Aprendizagem baseada em cenário, com erro produtivo e feedback explicativo</dd></div>
+        <div><dt>Normas de referência</dt><dd>NR-10 (eletricidade) e NR-35 (trabalho em altura)</dd></div>
+        <div><dt>Critério de domínio</dt><dd>Equipar os 8 itens com no máximo 1 erro</dd></div>
+      </dl>
     </div>
+  </section>
 
-    <script>
-        const episDatabase = [
-            // EPIs CORRETOS DO ELETRICISTA EM ALTURA
-            { 
-                id: 'cap_classe_b', 
-                name: 'Capacete Classe B (c/ Jugular)', 
-                zone: 'head', 
-                isCorrect: true, 
-                svg: `<svg viewBox="0 0 64 64"><path d="M12 40 C12 18, 52 18, 52 40 L58 44 L6 44 Z" fill="#ffc107"/><path d="M22 44 Q32 54 42 44" stroke="#333" stroke-width="2" fill="none"/></svg>`, 
-                draw: `<path d="M70 46 C70 20, 130 20, 130 46 L142 50 L58 50 Z" fill="#ffc107" stroke="#333" stroke-width="1.5"/><path d="M78 50 Q100 70 122 50" stroke="#222" stroke-width="3" fill="none"/>` 
-            },
-            { 
-                id: 'oculos_protecao', 
-                name: 'Óculos de Proteção Incolor', 
-                zone: 'eyes', 
-                isCorrect: true, 
-                svg: `<svg viewBox="0 0 64 64"><path d="M8 26 C8 20, 28 20, 28 26 L28 36 C28 42, 8 42, 8 36 Z" fill="#17a2b8"/><path d="M36 26 C36 20, 56 20, 56 26 L56 36 C56 42, 36 42, 36 36 Z" fill="#17a2b8"/><rect x="26" y="28" width="12" height="4" fill="#333"/></svg>`, 
-                draw: `<path d="M80 60 C80 54, 96 54, 96 60 L96 72 C96 75, 80 75, 80 72 Z" fill="#17a2b8" opacity="0.85" stroke="#fff"/><path d="M104 60 C104 54, 120 54, 120 60 L120 72 C120 75, 104 75, 104 72 Z" fill="#17a2b8" opacity="0.85" stroke="#fff"/><rect x="94" y="63" width="12" height="3" fill="#333"/>` 
-            },
-            { 
-                id: 'protetor_plug', 
-                name: 'Protetor Auricular Plug', 
-                zone: 'ears', 
-                isCorrect: true, 
-                svg: `<svg viewBox="0 0 64 64"><path d="M16 20 L24 20 L20 36 Z" fill="#ff5722"/><path d="M48 20 L40 20 L44 36 Z" fill="#ff5722"/></svg>`, 
-                draw: `<circle cx="75" cy="68" r="5" fill="#ff5722"/><circle cx="125" cy="68" r="5" fill="#ff5722"/>` 
-            },
-            { 
-                id: 'vestimenta_fr', 
-                name: 'Vestimenta Retardante (FR)', 
-                zone: 'trunk', 
-                isCorrect: true, 
-                svg: `<svg viewBox="0 0 64 64"><path d="M16 12 L48 12 L56 56 L8 56 Z" fill="#fd7e14"/><rect x="12" y="32" width="40" height="6" fill="#e0e0e0"/></svg>`, 
-                draw: `<path d="M55 108 Q100 98 145 108 L148 222 L52 222 Z" fill="#fd7e14"/><rect x="60" y="170" width="80" height="12" fill="#e0e0e0"/>` 
-            },
-            { 
-                id: 'luva_dieletrica', 
-                name: 'Luva Isolante de Borracha', 
-                zone: 'hands', 
-                isCorrect: true, 
-                svg: `<svg viewBox="0 0 64 64"><path d="M16 20 L32 20 L32 50 L16 50 Z" fill="#212529"/><rect x="16" y="42" width="16" height="6" fill="#dc3545"/></svg>`, 
-                draw: `<path d="M30 185 L50 190 L54 214 L32 214 Z" fill="#212529"/><path d="M170 185 L150 190 L146 214 L168 214 Z" fill="#212529"/>` 
-            },
-            { 
-                id: 'cinto_paraquedista', 
-                name: 'Cinto Paraquedista Dielétrico', 
-                zone: 'anchorage', 
-                isCorrect: true, 
-                svg: `<svg viewBox="0 0 64 64"><path d="M20 10 L26 54 M44 10 L38 54 M16 28 L48 28" stroke="#ff5722" stroke-width="5" fill="none"/></svg>`, 
-                draw: `<path d="M72 110 L82 220 M128 110 L118 220 M60 145 L140 145" stroke="#ff5722" stroke-width="5" fill="none"/>` 
-            },
-            { 
-                id: 'bota_dieletrica', 
-                name: 'Calçado Isolante Elétrico', 
-                zone: 'feet', 
-                isCorrect: true, 
-                svg: `<svg viewBox="0 0 64 64"><path d="M16 12 L32 12 L32 40 L52 40 L52 52 L16 52 Z" fill="#212529"/><rect x="16" y="48" width="36" height="6" fill="#ffc107"/></svg>`, 
-                draw: `<path d="M60 340 L90 340 L90 365 C90 370 60 370 60 365 Z" fill="#212529"/><path d="M110 340 L140 340 L140 365 C140 370 110 370 110 365 Z" fill="#212529"/>` 
-            },
+  <!-- Jogo -->
+  <section id="game" hidden aria-label="Cenário">
+    <div class="hud">
+      <div>Tentativas restantes<span class="pips" id="pips" aria-hidden="true"></span><span id="lives-txt" class="sr" style="position:absolute;left:-9999px"></span></div>
+      <div>EPIs equipados: <b id="count">0 de 8</b></div>
+      <div class="bar" role="progressbar" aria-label="Progresso" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="bar"><i></i></div>
+    </div>
+    <div class="stage">
+      <div class="avatar" id="avatar">
+        <svg viewBox="0 0 200 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Eletricista a ser equipado">
+          <ellipse cx="100" cy="370" rx="55" ry="8" fill="rgba(0,0,0,.25)"/>
+          <path d="M72 220 L68 345 L88 345 L97 230 L103 230 L112 345 L132 345 L128 220 Z" fill="#2d3748"/>
+          <rect x="91" y="88" width="18" height="25" fill="#fbd38d"/>
+          <path d="M58 110 Q100 100 142 110 L146 220 L54 220 Z" fill="#3182ce"/>
+          <path d="M58 110 L38 190 L50 195 L68 125 Z" fill="#2b6cb0"/><circle cx="43" cy="200" r="9" fill="#fbd38d"/>
+          <path d="M142 110 L162 190 L150 195 L132 125 Z" fill="#2b6cb0"/><circle cx="157" cy="200" r="9" fill="#fbd38d"/>
+          <ellipse cx="100" cy="68" rx="22" ry="26" fill="#fbd38d"/>
+          <circle cx="90" cy="66" r="2.5" fill="#2d3748"/><circle cx="110" cy="66" r="2.5" fill="#2d3748"/>
+          <g id="layer-head"></g><g id="layer-eyes"></g><g id="layer-ears"></g><g id="layer-trunk"></g>
+          <g id="layer-hands"></g><g id="layer-anchorage"></g><g id="layer-lanyard"></g><g id="layer-feet"></g>
+        </svg>
+        <button class="zone head" data-zone="head" data-label="Cabeça" aria-label="Cabeça"></button>
+        <button class="zone ears" data-zone="ears" data-label="Ouvidos" aria-label="Ouvidos"></button>
+        <button class="zone eyes" data-zone="eyes" data-label="Olhos" aria-label="Olhos"></button>
+        <button class="zone trunk" data-zone="trunk" data-label="Tronco" aria-label="Tronco"></button>
+        <button class="zone hands" data-zone="hands" data-label="Mãos" aria-label="Mãos"></button>
+        <button class="zone anchorage" data-zone="anchorage" data-label="Cintura e ancoragem" aria-label="Cintura e ancoragem"></button>
+        <button class="zone lanyard" data-zone="lanyard" data-label="Ponto de conexão" aria-label="Ponto de conexão do talabarte"></button>
+        <button class="zone feet" data-zone="feet" data-label="Pés" aria-label="Pés"></button>
+      </div>
+      <div class="side">
+        <div class="side-head"><div><h2>Equipamentos disponíveis</h2>
+        <p class="hint">Escolha um item e, depois, a parte do corpo onde ele é usado.</p></div>
+        <button class="btn ghost sm" id="hint">Pedir dica</button></div>
+        <div class="grid" id="grid"></div>
+        <div class="risks" id="risks" aria-label="Riscos cobertos"></div>
+        <div class="feedback" id="feedback" role="status" aria-live="polite"><strong>Comece pela cabeça?</strong><p>O feedback de cada ação aparece aqui.</p></div>
+      </div>
+    </div>
+  </section>
 
-            // EPIs INCORRETOS
-            { 
-                id: 'mascara_solda', 
-                name: 'Máscara de Solda', 
-                zone: 'eyes', 
-                isCorrect: false, 
-                svg: `<svg viewBox="0 0 64 64"><path d="M18 12 L46 12 L48 48 C48 56, 16 56, 16 48 Z" fill="#212529"/><rect x="24" y="24" width="16" height="10" fill="#28a745" stroke="#fff"/></svg>`,
-                belongsTo: 'Soldador (NR-18)',
-                reason: 'A máscara escura obstrui a visão do eletricista ao manusear painéis e fiação de precisão.'
-            },
-            { 
-                id: 'luva_raspa', 
-                name: 'Luva de Raspa de Couro', 
-                zone: 'hands', 
-                isCorrect: false, 
-                svg: `<svg viewBox="0 0 64 64"><path d="M18 16 L28 8 L38 16 L38 52 L18 52 Z" fill="#8d6e63"/></svg>`,
-                belongsTo: 'Soldador / Carga Pesada (NR-18)',
-                reason: 'O couro comum não possui capacidade de isolamento contra choques de alta ou baixa tensão.'
-            },
-            { 
-                id: 'colete_refletivo', 
-                name: 'Colete Refletivo Sintético', 
-                zone: 'trunk', 
-                isCorrect: false, 
-                svg: `<svg viewBox="0 0 64 64"><path d="M16 12 L48 12 L54 54 L10 54 Z" fill="#ccff00"/></svg>`,
-                belongsTo: 'Operador de Máquinas / Tráfego (NR-12)',
-                reason: 'O poliéster do colete pode derreter na pele em caso de arco elétrico. O eletricista exige traje Retardante de Chama (FR).'
-            },
-            { 
-                id: 'touca_arabe', 
-                name: 'Touca Árabe de Soldador', 
-                zone: 'head', 
-                isCorrect: false, 
-                svg: `<svg viewBox="0 0 64 64"><path d="M16 20 Q32 8 48 20 L52 56 L12 56 Z" fill="#d7ccc8"/><circle cx="32" cy="24" r="14" fill="#fbd38d"/></svg>`,
-                belongsTo: 'Soldador em Espaço Confinado (NR-33)',
-                reason: 'Projetada contra projeções de respingos de solda, não oferecendo proteção contra impactos mecânicos em altura.'
-            }
-        ];
+  <!-- Resultado -->
+  <section id="result" class="result card" hidden aria-live="polite">
+    <h2 id="r-title"></h2>
+    <p id="r-text"></p>
+    <div class="score">
+      <div><b id="r-ok"></b>EPIs corretos</div><div><b id="r-hint"></b>dicas usadas</div>
+      <div><b id="r-err"></b>erros</div>
+    </div>
+    <h3 style="font:600 1.05rem var(--head);margin:22px 0 0">Revisão: os 8 EPIs do conjunto-base</h3>
+    <ul class="debrief" id="r-list"></ul>
+    <h3>Itens que não pertencem a esta função</h3>
+    <ul class="debrief" id="r-wrong"></ul>
+    <p class="note"><strong>Para refletir.</strong> Se a APR indicar risco de arco elétrico maior do que a vestimenta suporta, o que muda na escolha do conjunto? Discuta com sua equipe antes da próxima liberação.</p>
+    <div class="actions"><button class="btn" id="retry">Tentar novamente</button></div>
+  </section>
 
-        let selectedEpi = null;
-        let lives = 3;
-        let equippedCount = 0;
-        const totalRequired = 7;
+  <footer>Protótipo de aprendizagem interativa para portfólio de design instrucional.</footer>
+</div>
 
-        const epiGrid = document.getElementById('epi-grid');
-        const modal = document.getElementById('modal');
+<script>
+const EPIS=[
+{id:'cap',name:'Capacete classe B com jugular',zone:'head',ok:true,norm:'NR-10 e NR-35',risk:['impacto','choque'],
+ why:'A classe B protege contra impacto e contra choque elétrico. A jugular evita que o capacete caia durante a subida.',
+ svg:`<svg viewBox="0 0 64 64"><path d="M12 40 C12 18, 52 18, 52 40 L58 44 L6 44 Z" fill="#ffc107"/><path d="M22 44 Q32 54 42 44" stroke="#333" stroke-width="2" fill="none"/></svg>`,
+ draw:`<path d="M70 46 C70 20, 130 20, 130 46 L142 50 L58 50 Z" fill="#ffc107" stroke="#333" stroke-width="1.5"/><path d="M78 50 Q100 70 122 50" stroke="#222" stroke-width="3" fill="none"/>`},
+{id:'eyes',name:'Óculos de proteção incolor',zone:'eyes',ok:true,norm:'NR-6 e NR-10',risk:['particulas'],
+ why:'A lente incolor mantém a visão limpa e protege contra partículas e projeções durante o trabalho.',
+ svg:`<svg viewBox="0 0 64 64"><path d="M8 26 C8 20, 28 20, 28 26 L28 36 C28 42, 8 42, 8 36 Z" fill="#17a2b8"/><path d="M36 26 C36 20, 56 20, 56 26 L56 36 C56 42, 36 42, 36 36 Z" fill="#17a2b8"/><rect x="26" y="28" width="12" height="4" fill="#333"/></svg>`,
+ draw:`<path d="M80 60 C80 54, 96 54, 96 60 L96 72 C96 75, 80 75, 80 72 Z" fill="#17a2b8" opacity=".85" stroke="#fff"/><path d="M104 60 C104 54, 120 54, 120 60 L120 72 C120 75, 104 75, 104 72 Z" fill="#17a2b8" opacity=".85" stroke="#fff"/><rect x="94" y="63" width="12" height="3" fill="#333"/>`},
+{id:'ears',name:'Protetor auricular plug',zone:'ears',ok:true,norm:'NR-6 e NR-15',risk:['ruido'],
+ why:'Reduz a exposição ao ruído quando a avaliação mostra níveis acima do limite de tolerância. O modelo plug não interfere no capacete.',
+ svg:`<svg viewBox="0 0 64 64"><path d="M16 20 L24 20 L20 36 Z" fill="#ff5722"/><path d="M48 20 L40 20 L44 36 Z" fill="#ff5722"/></svg>`,
+ draw:`<circle cx="75" cy="68" r="5" fill="#ff5722"/><circle cx="125" cy="68" r="5" fill="#ff5722"/>`},
+{id:'fr',name:'Vestimenta retardante de chama (FR)',zone:'trunk',ok:true,norm:'NR-10',risk:['arco'],
+ why:'Em um arco elétrico, o tecido FR não alimenta o fogo e reduz a gravidade das queimaduras. Camisa e calça devem ser do mesmo tipo de tecido.',
+ svg:`<svg viewBox="0 0 64 64"><path d="M16 12 L48 12 L56 56 L8 56 Z" fill="#fd7e14"/><rect x="12" y="32" width="40" height="6" fill="#e0e0e0"/></svg>`,
+ draw:`<path d="M55 108 Q100 98 145 108 L148 222 L52 222 Z" fill="#fd7e14"/><rect x="60" y="170" width="80" height="12" fill="#e0e0e0"/>`},
+{id:'glove',name:'Luvas isolantes com luva de cobertura',zone:'hands',ok:true,norm:'NR-10',risk:['choque'],
+ why:'A borracha isolante, com classe de tensão compatível, impede a passagem da corrente. A luva de cobertura de couro protege a borracha contra cortes e abrasão.',
+ svg:`<svg viewBox="0 0 64 64"><path d="M16 20 L32 20 L32 50 L16 50 Z" fill="#212529"/><rect x="16" y="42" width="16" height="6" fill="#dc3545"/></svg>`,
+ draw:`<path d="M30 185 L50 190 L54 214 L32 214 Z" fill="#212529"/><path d="M170 185 L150 190 L146 214 L168 214 Z" fill="#212529"/><path d="M32 205 L54 205 M168 205 L146 205" stroke="#dc3545" stroke-width="5"/>`},
+{id:'belt',name:'Cinto paraquedista dielétrico',zone:'anchorage',ok:true,norm:'NR-35',risk:['queda'],
+ why:'O cinto tipo paraquedista distribui a força de uma queda pelo corpo. A versão dielétrica não conduz eletricidade.',
+ svg:`<svg viewBox="0 0 64 64"><path d="M20 10 L26 54 M44 10 L38 54 M16 28 L48 28" stroke="#ff5722" stroke-width="5" fill="none"/></svg>`,
+ draw:`<path d="M72 110 L82 220 M128 110 L118 220 M60 145 L140 145" stroke="#ff5722" stroke-width="5" fill="none"/>`},
+{id:'lanyard',name:'Talabarte em Y com absorvedor de energia',zone:'lanyard',ok:true,norm:'NR-35',risk:['queda'],
+ why:'Liga o cinto ao ponto de ancoragem. Com dois ramais, o trabalhador fica sempre conectado ao se deslocar. O absorvedor reduz a força aplicada ao corpo na queda.',
+ svg:`<svg viewBox="0 0 64 64"><path d="M32 12 L32 26 L12 54 M32 26 L52 54" stroke="#1565c0" stroke-width="5" fill="none"/><rect x="26" y="14" width="12" height="14" rx="3" fill="#1565c0"/></svg>`,
+ draw:`<path d="M100 160 L160 255 M100 160 L42 255" stroke="#1565c0" stroke-width="4" fill="none"/><rect x="92" y="150" width="16" height="22" rx="3" fill="#1565c0"/><rect x="154" y="250" width="12" height="14" rx="2" fill="#adb5bd"/><rect x="36" y="250" width="12" height="14" rx="2" fill="#adb5bd"/>`},
+{id:'boot',name:'Calçado isolante elétrico',zone:'feet',ok:true,norm:'NR-10',risk:['choque'],
+ why:'Sem partes metálicas e com solado isolante, o calçado reduz o risco de choque pelo contato com o solo.',
+ svg:`<svg viewBox="0 0 64 64"><path d="M16 12 L32 12 L32 40 L52 40 L52 52 L16 52 Z" fill="#212529"/><rect x="16" y="48" width="36" height="6" fill="#ffc107"/></svg>`,
+ draw:`<path d="M60 340 L90 340 L90 365 C90 370 60 370 60 365 Z" fill="#212529"/><path d="M110 340 L140 340 L140 365 C140 370 110 370 110 365 Z" fill="#212529"/>`},
+{id:'weld',name:'Máscara de solda',zone:'eyes',ok:false,from:'Soldador (NR-18)',
+ why:'A máscara escura bloqueia a visão necessária para trabalhar em painéis e fiação.',
+ svg:`<svg viewBox="0 0 64 64"><path d="M18 12 L46 12 L48 48 C48 56, 16 56, 16 48 Z" fill="#212529"/><rect x="24" y="24" width="16" height="10" fill="#28a745" stroke="#fff"/></svg>`},
+{id:'nitrile',name:'Luva nitrílica para químicos',zone:'hands',ok:false,from:'Manuseio de produtos químicos (NR-6)',
+ why:'Pro{id:'nitrile',name:'Luva nitrílica para químicos',zone:'hands',ok:false,from:'Manuseio de produtos químicos (NR-6)',
+ why:'Protege contra químicos, mas não tem isolamento elétrico e não protege contra choque.',
+ svg:`<svg viewBox="0 0 64 64"><path d="M18 16 L28 8 L38 16 L38 52 L18 52 Z" fill="#4dd0e1"/></svg>`},
+{id:'vest',name:'Colete refletivo sintético',zone:'trunk',ok:false,from:'Operador de máquinas e tráfego (NR-12)',
+ why:'O poliéster pode derreter e aderir à pele em um arco elétrico. O eletricista precisa de traje FR.',
+ svg:`<svg viewBox="0 0 64 64"><path d="M16 12 L48 12 L54 54 L10 54 Z" fill="#ccff00"/></svg>`},
+{id:'hood',name:'Touca árabe de soldador',zone:'head',ok:false,from:'Soldador em espaço confinado (NR-33)',
+ why:'Protege contra respingos de solda, mas não contra impacto nem choque elétrico em altura.',
+ svg:`<svg viewBox="0 0 64 64"><path d="M16 20 Q32 8 48 20 L52 56 L12 56 Z" fill="#d7ccc8"/><circle cx="32" cy="24" r="14" fill="#fbd38d"/></svg>`},
+{id:'abd',name:'Cinto abdominal',zone:'anchorage',ok:false,from:'Posicionamento em trabalho, nunca para deter queda',
+ why:'Não distribui o impacto de uma queda e pode causar lesões graves. Para impedir queda, use o cinto tipo paraquedista.',
+ svg:`<svg viewBox="0 0 64 64"><rect x="10" y="26" width="44" height="12" rx="3" fill="#6c757d"/><rect x="28" y="24" width="8" height="16" fill="#adb5bd"/></svg>`}
+];
+const RISKS={impacto:'Impacto na cabeça',choque:'Choque elétrico',arco:'Arco elétrico',queda:'Queda',ruido:'Ruído',particulas:'Partículas nos olhos'};
+const ZONES={lanyard:'ponto de conexão',head:'cabeça',eyes:'olhos',ears:'ouvidos',trunk:'tronco',hands:'mãos',anchorage:'cintura',feet:'pés'};
+const $=id=>document.getElementById(id), TOTAL=8, MAXLIVES=3;
+let sel=null, lives, placed, errors, hints=0;
 
-        function init() {
-            epiGrid.innerHTML = '';
-            episDatabase.forEach(epi => {
-                const card = document.createElement('div');
-                card.className = 'epi-card';
-                card.id = `card-${epi.id}`;
-                card.innerHTML = `${epi.svg}<span>${epi.name}</span>`;
-                card.onclick = () => selectEpi(epi, card);
-                epiGrid.appendChild(card);
-            });
+function risks(){$('risks').innerHTML=Object.keys(RISKS).map(k=>{
+  const all=EPIS.filter(e=>e.ok&&e.risk.includes(k)),got=all.filter(e=>placed.has(e.id)).length;
+  return `<div class="risk${got===all.length?' on':''}"><span>${RISKS[k]}</span><b>${got}/${all.length}</b></div>`}).join('')}
+function show(id){const i=['intro','game','result'].indexOf(id);
+  [...$('steps').children].forEach((l,n)=>n===i?l.setAttribute('aria-current','step'):l.removeAttribute('aria-current'));
+  ['intro','game','result'].forEach(s=>$(s).hidden=s!==id);window.scrollTo(0,0)}
+function pips(){$('pips').innerHTML=Array.from({length:MAXLIVES},(_,i)=>`<span class="pip ${i>=lives?'lost':''}"></span>`).join('')}
+function hud(){pips();risks();$('count').textContent=`${placed.size} de ${TOTAL}`;
+  $('bar').setAttribute('aria-valuenow',placed.size);$('bar').firstElementChild.style.width=placed.size/TOTAL*100+'%'}
+function say(kind,title,html,tag){const f=$('feedback');f.className='feedback '+kind;
+  f.innerHTML=`<strong>${title}</strong><p>${html}</p>${tag?`<span class="tag">${tag}</span>`:''}`}
 
-            document.querySelectorAll('.drop-zone').forEach(zone => {
-                zone.onclick = () => applyEpi(zone.dataset.zone);
-            });
-        }
-
-        function selectEpi(epi, element) {
-            if (element.classList.contains('disabled')) return;
-            document.querySelectorAll('.epi-card').forEach(c => c.classList.remove('selected'));
-            selectedEpi = epi;
-            element.classList.add('selected');
-        }
-
-        function applyEpi(zoneName) {
-            if (!selectedEpi) {
-                showModal("Selecione um EPI", "Clique primeiro em um EPI da lista à direita.");
-                return;
-            }
-
-            if (!selectedEpi.isCorrect) {
-                lives--;
-                document.getElementById('lives-val').textContent = lives;
-                showModal(
-                    "❌ EPI Incorreto!", 
-                    `O item <strong>${selectedEpi.name}</strong> pertence ao <strong>${selectedEpi.belongsTo}</strong>.<br><br><em>Motivo:</em> ${selectedEpi.reason}`
-                );
-                
-                if (lives <= 0) {
-                    showModal("Game Over", "Você cometeu muitos erros de segurança! Reiniciando...", () => location.reload());
-                }
-                return;
-            }
-
-            if (selectedEpi.zone !== zoneName) {
-                showModal("Local Incorreto", `O item ${selectedEpi.name} não deve ser colocado nesta parte do corpo.`);
-                return;
-            }
-
-            document.getElementById(`layer-${zoneName}`).innerHTML += selectedEpi.draw;
-            const card = document.getElementById(`card-${selectedEpi.id}`);
-            card.classList.add('disabled');
-            card.classList.remove('selected');
-            
-            selectedEpi = null;
-            equippedCount++;
-            document.getElementById('progress-val').textContent = `${equippedCount}/${totalRequired}`;
-
-            if (equippedCount >= totalRequired) {
-                showModal("🎉 Parabéns!", "Você equipou o Eletricista em Altura perfeitamente seguindo as NRs 10 e 35!");
-            }
-        }
-
-        function showModal(title, desc, callback) {
-            document.getElementById('modal-title').innerHTML = title;
-            document.getElementById('modal-desc').innerHTML = desc;
-            modal.style.display = 'flex';
-            window.modalCallback = callback;
-        }
-
-        function closeModal() {
-            modal.style.display = 'none';
-            if (window.modalCallback) {
-                window.modalCallback();
-                window.modalCallback = null;
-            }
-        }
-
-        window.onload = init;
-    </script>
+function build(){
+  $('grid').innerHTML='';
+  EPIS.forEach(e=>{const b=document.createElement('button');b.className='epi';b.id='c-'+e.id;
+    b.setAttribute('aria-pressed','false');b.innerHTML=e.svg+`<span>${e.name}</span>`;
+    b.onclick=()=>pick(e);$('grid').appendChild(b)});
+  document.querySelectorAll('.zone').forEach(z=>{z.classList.remove('done');z.onclick=()=>place(z.dataset.zone)});
+  document.querySelectorAll('svg g[id^="layer-"]').forEach(g=>g.innerHTML='');
+}
+function start(){lives=MAXLIVES;placed=new Set();errors=0;hints=0;sel=null;build();hud();
+  $('avatar').classList.remove('armed');
+  say('','Primeiro passo','Escolha um equipamento na lista. O feedback de cada ação aparece aqui.');show('game')}
+function pick(e){
+  sel=e;document.querySelectorAll('.epi').forEach(c=>c.setAttribute('aria-pressed',c.id==='c-'+e.id));
+  $('avatar').classList.add('armed');
+  say('','Item selecionado: '+e.name,'Agora clique na parte do corpo onde você usaria este equipamento.')}
+function place(zone){
+  if(!sel){say('bad','Nenhum item selecionado','Escolha primeiro um equipamento na lista ao lado.');return}
+  if(!sel.ok){lives--;errors++;hud();
+    say('bad','EPI incorreto: '+sel.name,`Este item é de outra função. ${sel.why}`,'Pertence a: '+sel.from);
+    reset();if(lives<=0)setTimeout(()=>finish(false),1800);return}
+  if(sel.zone!==zone){errors++;
+    say('bad','Posição incorreta',`${sel.name} está certo para este cenário, mas não se usa nesta parte do corpo (${ZONES[zone]}). Tente de novo.`);return}
+  $('layer-'+zone).innerHTML+=sel.draw;placed.add(sel.id);
+  document.querySelector(`.zone[data-zone="${zone}"]`).classList.add('done');
+  $('c-'+sel.id).disabled=true;
+  say('ok','Correto: '+sel.name,sel.why,'Base normativa: '+sel.norm);
+  reset();hud();if(placed.size>=TOTAL)setTimeout(()=>finish(true),1800)}
+function reset(){sel=null;$('avatar').classList.remove('armed');
+  document.querySelectorAll('.epi').forEach(c=>c.setAttribute('aria-pressed','false'))}
+function finish(done){
+  const mastered=done&&errors<=1;
+  $('r-title').textContent=mastered?'Eletricista liberado para subir':done?'Equipado, mas com pontos a revisar':'Subida não autorizada';
+  $('r-text').textContent=mastered?'Você domina os critérios de escolha. Revise as justificativas abaixo para fixar a norma de cada item.'
+    :done?'Todos os itens foram equipados, porém com mais de 1 erro. Leia a revisão e tente de novo.'
+    :'As tentativas acabaram antes de equipar todos os itens. Leia a revisão e tente de novo.';
+  $('r-ok').textContent=placed.size+'/'+TOTAL;$('r-hint').textContent=hints;$('r-err').textContent=errors;
+  const li=e=>`<li><strong>${e.name}</strong><span>${e.ok?'Norma: '+e.norm:'Pertence a: '+e.from}</span>${e.why}${e.ok?`<span class="rk">Risco controlado: ${e.risk.map(r=>RISKS[r].toLowerCase()).join(', ')}</span>`:''}</li>`;
+  $('r-list').innerHTML=EPIS.filter(e=>e.ok).map(li).join('');
+  $('r-wrong').innerHTML=EPIS.filter(e=>!e.ok).map(li).join('');
+  show('result')}
+$('hint').onclick=()=>{const e=EPIS.find(x=>x.ok&&!placed.has(x.id));if(!e)return;hints++;
+  say('','Dica',`Ainda falta cobrir o risco de <strong>${RISKS[e.risk[0]].toLowerCase()}</strong>. Que equipamento da lista atua sobre ele? Pense em qual parte do corpo ele protege.`)};
+$('start').onclick=start;$('retry').onclick=start;
+</script>
 </body>
-                            </html>
-                            
+</html>
