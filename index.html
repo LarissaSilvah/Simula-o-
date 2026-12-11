@@ -91,7 +91,8 @@ header p{margin:0;color:var(--muted);max-width:60ch}
 .debrief li span{display:block;font-size:.9rem;color:var(--muted)}
 .debrief h3{font:600 1.05rem var(--head);margin:22px 0 0;letter-spacing:.02em}
 .actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
-footer{margin-top:28px;color:var(--muted);font-size:.85rem}
+footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+footer strong{color:var(--ink);font:700 1.2rem var(--head);letter-spacing:.02em}
 
 
 .steps{display:flex;gap:8px;list-style:none;margin:22px 0 0;padding:0;flex-wrap:wrap}
@@ -211,7 +212,7 @@ footer{margin-top:28px;color:var(--muted);font-size:.85rem}
     <div class="actions"><button class="btn" id="retry">Tentar novamente</button></div>
   </section>
 
-  <footer>Protótipo de aprendizagem interativa para portfólio de design instrucional.</footer>
+  <footer><strong>Larissa Silva</strong><br>Portfólio de aprendizagem de design instrucional</footer>
 </div>
 
 <script>
@@ -252,7 +253,6 @@ const EPIS=[
  why:'A máscara escura bloqueia a visão necessária para trabalhar em painéis e fiação.',
  svg:`<svg viewBox="0 0 64 64"><path d="M18 12 L46 12 L48 48 C48 56, 16 56, 16 48 Z" fill="#212529"/><rect x="24" y="24" width="16" height="10" fill="#28a745" stroke="#fff"/></svg>`},
 {id:'nitrile',name:'Luva nitrílica para químicos',zone:'hands',ok:false,from:'Manuseio de produtos químicos (NR-6)',
- why:'Pro{id:'nitrile',name:'Luva nitrílica para químicos',zone:'hands',ok:false,from:'Manuseio de produtos químicos (NR-6)',
  why:'Protege contra químicos, mas não tem isolamento elétrico e não protege contra choque.',
  svg:`<svg viewBox="0 0 64 64"><path d="M18 16 L28 8 L38 16 L38 52 L18 52 Z" fill="#4dd0e1"/></svg>`},
 {id:'vest',name:'Colete refletivo sintético',zone:'trunk',ok:false,from:'Operador de máquinas e tráfego (NR-12)',
